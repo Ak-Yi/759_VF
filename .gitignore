@@ -1,0 +1,28 @@
+# Keil 编译产物
+Listing/
+Output/
+*.uvprojx
+*.uvoptx
+*.uvgui*
+*.map
+*.lst
+*.o
+*.obj
+
+# 固件文件
+*.elf
+*.bin
+*.hex
+*.axf
+
+# VSCode 配置
+.vscode/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.bak
+*.log
+*.tmp
