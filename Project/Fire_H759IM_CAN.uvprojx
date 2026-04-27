@@ -313,7 +313,7 @@
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
-            <Optim>2</Optim>
+            <Optim>1</Optim>
             <oTime>0</oTime>
             <SplitLS>0</SplitLS>
             <OneElfS>1</OneElfS>
@@ -339,7 +339,7 @@
               <MiscControls>-Wno-invalid-source-encoding</MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>..\Firmware\CMSIS\GD\GD32H7xx\Include;..\Firmware\GD32H7xx_standard_peripheral\Include;..\User;..\..\..\CAN</IncludePath>
+              <IncludePath>..\Firmware\CMSIS\GD\GD32H7xx\Include;..\Firmware\GD32H7xx_standard_peripheral\Include;..\User;..\BSP;..\Driver;..\BSP\PWM;..\BSP\SPI;..\Driver\QD4310\vf;..\BSP\systick</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -678,36 +678,6 @@
               <FileType>1</FileType>
               <FilePath>..\User\main.c</FilePath>
             </File>
-            <File>
-              <FileName>bsp_usart.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\User\usart\bsp_usart.c</FilePath>
-            </File>
-            <File>
-              <FileName>gd32h7xx_it.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\User\gd32h7xx_it.c</FilePath>
-            </File>
-            <File>
-              <FileName>bsp_gpio_key.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\User\key\bsp_gpio_key.c</FilePath>
-            </File>
-            <File>
-              <FileName>bsp_gpio_led.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\User\led\bsp_gpio_led.c</FilePath>
-            </File>
-            <File>
-              <FileName>systick.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\User\systick\systick.c</FilePath>
-            </File>
-            <File>
-              <FileName>bsp_can_fd.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\User\can\bsp_can_fd.c</FilePath>
-            </File>
           </Files>
         </Group>
         <Group>
@@ -722,6 +692,63 @@
         </Group>
         <Group>
           <GroupName>BSP</GroupName>
+          <Files>
+            <File>
+              <FileName>bsp_can_fd.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\can\bsp_can_fd.c</FilePath>
+            </File>
+            <File>
+              <FileName>gd32h7xx_it.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\it\gd32h7xx_it.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_gpio_key.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\key\bsp_gpio_key.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_gpio_led.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\led\bsp_gpio_led.c</FilePath>
+            </File>
+            <File>
+              <FileName>systick.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\systick\systick.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_usart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\usart\bsp_usart.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_gpio_pwm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\PWM\bsp_gpio_pwm.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_gpio_spi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\SPI\bsp_gpio_spi.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Driver</GroupName>
+          <Files>
+            <File>
+              <FileName>AS5048A.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Driver\QD4310\AS5048\AS5048A.c</FilePath>
+            </File>
+            <File>
+              <FileName>vf.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Driver\QD4310\vf\vf.c</FilePath>
+            </File>
+          </Files>
         </Group>
       </Groups>
     </Target>

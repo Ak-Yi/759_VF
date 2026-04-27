@@ -36,6 +36,7 @@ OF SUCH DAMAGE.
 #include "main.h"
 #include "usart/bsp_usart.h"
 #include "can/bsp_can_fd.h"
+#include "vf.h"
 
 
 /*!
@@ -148,9 +149,15 @@ void PendSV_Handler(void)
     \param[out] none
     \retval     none
 */
+
 void SysTick_Handler(void)
 {
+	VF_Drive_Step();	
+	
+
+			
 }
+
 
 extern __IO FlagStatus can2_receive_flag ;		 //用于标志是否接收到数据，在中断函数中赋值
 extern can_mailbox_descriptor_struct receive_message;				 //接收缓冲区
