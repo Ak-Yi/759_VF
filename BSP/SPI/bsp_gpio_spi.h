@@ -1,30 +1,15 @@
-#ifndef __BSP_SPI0_H
-#define __BSP_SPI0_H
+#ifndef BSP_SPI_H
+#define BSP_SPI_H
 
 #include "gd32h7xx.h"
+#include <stdint.h>
 
-/* CS pins */
-#define SPI0_CS_R_PORT      GPIOB
-#define SPI0_CS_R_PIN       GPIO_PIN_9
+#define BSP_SPI_OK        (0)
+#define BSP_SPI_TIMEOUT   (-1)
 
-#define SPI0_CS_L_PORT      GPIOB
-#define SPI0_CS_L_PIN       GPIO_PIN_8
+void BSP_SPI0_Init(void);
 
-#define SPI0_CS_X_PORT      GPIOE
-#define SPI0_CS_X_PIN       GPIO_PIN_0
-
-/* CS control */
-#define SPI0_CS_R_LOW()     gpio_bit_reset(SPI0_CS_R_PORT, SPI0_CS_R_PIN)
-#define SPI0_CS_R_HIGH()    gpio_bit_set(SPI0_CS_R_PORT, SPI0_CS_R_PIN)
-
-#define SPI0_CS_L_LOW()     gpio_bit_reset(SPI0_CS_L_PORT, SPI0_CS_L_PIN)
-#define SPI0_CS_L_HIGH()    gpio_bit_set(SPI0_CS_L_PORT, SPI0_CS_L_PIN)
-
-#define SPI0_CS_X_LOW()     gpio_bit_reset(SPI0_CS_X_PORT, SPI0_CS_X_PIN)
-#define SPI0_CS_X_HIGH()    gpio_bit_set(SPI0_CS_X_PORT, SPI0_CS_X_PIN)
-
-void bsp_spi0_gpio_init(void);
-void bsp_spi0_init(void);
-uint8_t spi0_rw_byte(uint8_t txdata);
+/* SPI0 单字节全双工收发 */
+int BSP_SPI0_Transfer8(uint8_t tx_data, uint8_t *rx_data);
 
 #endif

@@ -1,42 +1,36 @@
-#ifndef __AS5048A_H
-#define __AS5048A_H
+#ifndef BSP_AS5048_H
+#define BSP_AS5048_H
 
 #include "gd32h7xx.h"
 #include <stdint.h>
 
-/* 寄存器地址 */
-#define CMD_ANGLE          0x3FFFU
-#define CMD_READ_MAG       0x3FFEU
-#define CMD_READ_DIAG      0x3FFDU
-#define CMD_NOP            0x0000U
-#define CMD_CLEAR_ERROR    0x0001U
-#define CMD_ProgramControl 0x0003U
-#define CMD_OTPHigh        0x0016U
-#define CMD_OTPLow         0x0017U
+typedef enum
+{
+    AS5048_ID_X = 0,
+    AS5048_ID_R,
+    AS5048_ID_L
+} as5048_id_t;
 
 typedef enum
 {
-    AS5048A_DEV_L = 0,
-    AS5048A_DEV_R
-} AS5048A_DEV;
+    AS5048_STATUS_OK = 0,
+    AS5048_STATUS_SPI_TIMEOUT,
+    AS5048_STATUS_PARITY_ERROR,
+    AS5048_STATUS_SENSOR_ERROR,
+    AS5048_STATUS_ID_ERROR
+} as5048_status_t;
 
-extern uint8_t as5048a_l_error_flag;
-extern uint8_t as5048a_r_error_flag;
+void AS5048_Init(void);
 
-void AS5048A_Init(void);
+as5048_status_t AS5048_ReadRaw(as5048_id_t id, uint16_t *raw_angle);
+as5048_status_t AS5048_ReadDegree(as5048_id_t id, float *degree);
 
-uint8_t parity_even(uint16_t v);
-uint16_t AS5048A_SPI_WriteWord(AS5048A_DEV dev, uint16_t txdata);
+as5048_status_t AS5048_ReadX_Raw(uint16_t *raw_angle);
+as5048_status_t AS5048_ReadR_Raw(uint16_t *raw_angle);
+as5048_status_t AS5048_ReadL_Raw(uint16_t *raw_angle);
 
-uint16_t Read_As5048A_Reg(AS5048A_DEV dev, uint16_t cmd);
-uint16_t Read_As5048A_L_Reg(uint16_t cmd);
-uint16_t Read_As5048A_R_Reg(uint16_t cmd);
-
-uint16_t Read_As5048A_Value(AS5048A_DEV dev, uint16_t cmd);
-uint16_t Read_As5048A_L_Angle(void);
-uint16_t Read_As5048A_R_Angle(void);
-
-float Read_As5048A_L_Angle_Deg(void);
-float Read_As5048A_R_Angle_Deg(void);
+as5048_status_t AS5048_ReadX_Degree(float *degree);
+as5048_status_t AS5048_ReadR_Degree(float *degree);
+as5048_status_t AS5048_ReadL_Degree(float *degree);
 
 #endif

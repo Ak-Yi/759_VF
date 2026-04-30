@@ -339,7 +339,7 @@
               <MiscControls>-Wno-invalid-source-encoding</MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>..\Firmware\CMSIS\GD\GD32H7xx\Include;..\Firmware\GD32H7xx_standard_peripheral\Include;..\User;..\BSP;..\Driver;..\BSP\PWM;..\BSP\SPI;..\Driver\QD4310\vf;..\BSP\systick</IncludePath>
+              <IncludePath>..\Firmware\CMSIS\GD\GD32H7xx\Include;..\Firmware\GD32H7xx_standard_peripheral\Include;..\User;..\BSP;..\Driver;..\BSP\PWM;..\BSP\SPI;..\Driver\QD4310\vf;..\BSP\systick;..\Driver\QD4310\AS5048;..\BSP\PWM</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -732,6 +732,11 @@
               <FileName>bsp_gpio_spi.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\BSP\SPI\bsp_gpio_spi.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_input_capture.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\PWM\bsp_input_capture.c</FilePath>
             </File>
           </Files>
         </Group>

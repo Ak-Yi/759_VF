@@ -46,15 +46,26 @@
 
 /* ===== API ===== */
 
+void PWM_Init(void);
+
 void PWM_GPIO_Init(void);
 void PWM_TIMER0_Init(void);
-void PWM_Init(void);
+void PWM_TIMER7_Init(void);
 
 void PWM_Output_Enable(void);
 void PWM_Output_Disable(void);
 
 void PWM_SetCCR(uint16_t ccr1, uint16_t ccr2, uint16_t ccr3);
+void PWM_TIMER0_SetCCR(uint16_t ccr1, uint16_t ccr2, uint16_t ccr3);
+void PWM_TIMER7_SetCCR(uint16_t ccr1, uint16_t ccr2, uint16_t ccr3);
+
 void PWM_SetDuty(float duty_u, float duty_v, float duty_w);
+void PWM_TIMER0_SetDuty(float duty_u, float duty_v, float duty_w);
+void PWM_TIMER7_SetDuty(float duty_u, float duty_v, float duty_w);
+
+void PWM_SetDuty_Dual(float t0_u, float t0_v, float t0_w,
+                      float t7_u, float t7_v, float t7_w);
+
 void PWM_SetNeutral(void);
 
 uint16_t PWM_GetPeriod(void);
